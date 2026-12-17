@@ -1,0 +1,77 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+BUILD Comparisons.lean
+'MDTP.Comparisons.rank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.rank_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.compare_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.obs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.connected_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.connected_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.dimension_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.center_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.compressed_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.connected_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.minimum_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.spanning_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+BUILD RankMatrices.lean
+'MDTP.Comparisons.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.zero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.rank_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.rank_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.Factors.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.drop_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.rank_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.extend_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+BUILD ColumnRank.lean
+'MDTP.Comparisons.Span.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.Generates.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.actual_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.column_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Comparisons.column_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+BUILD AdaptiveRank.lean
+'AdaptiveRank.normal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRank.norm_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRank.head_exact' depends on axioms: [propext]
+'AdaptiveRank.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRank.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRank.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRank.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRank.tri_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRank.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+BUILD Decision.lean
+EXIT 0
+BUILD FiniteGeometry.lean
+'MDTP.Lower.vectors_all' depends on axioms: [propext, Quot.sound]
+'MDTP.Lower.vectors_nodup' depends on axioms: [propext, Quot.sound]
+'MDTP.Lower.vectors_length' depends on axioms: [propext, Quot.sound]
+EXIT 0
+BUILD AffineFiber.lean
+'MDTP.Lower.affine_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Lower.param_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Lower.param_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Lower.param_inj' depends on axioms: [propext, Quot.sound]
+'MDTP.Lower.param_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+BUILD TreeDivisibility.lean
+'MDTP.Lower.splitEnum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Lower.splitEnum_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Lower.affine_tree_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+BUILD SpanEnumeration.lean
+'MDTP.Lower.spanEnum_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Lower.span_size_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDTP.Lower.spanEnum_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+BUILD MatrixEnumeration.lean
+'MDTP.Lower.rank_push' depends on axioms: [propext, choice, Quot.sound]
+'MDTP.Lower.matrices_all' depends on axioms: [propext, Quot.sound]
+'MDTP.Lower.matrices_nodup' depends on axioms: [propext, Quot.sound]
+'MDTP.Lower.rank_count_raw' depends on axioms: [propext, choice, Quot.sound]
+EXIT 0
