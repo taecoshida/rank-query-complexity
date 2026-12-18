@@ -1,0 +1,41 @@
+name: Mathlib matrix rank API probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mathlib-rank-api-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check standard Matrix rank API and typeclass compatibility
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          cat > MatrixRankAPIProbe.lean <<'LEAN'
+          import Mathlib
+          import Comparisons
+          #check Matrix.rank
+          #check Matrix
+          #check MDTP.Comparisons.rank
+          #check Lean.Grind.Field
+          #check Field
+          LEAN
+          mkdir -p .lake/build/lib/lean
+          export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
+          lake env lean -o .lake/build/lib/lean/Comparisons.olean Comparisons.lean
+          lake env lean MatrixRankAPIProbe.lean | tee matrix-rank-api.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matrix-rank-api
+          path: matrix-rank-api.log
