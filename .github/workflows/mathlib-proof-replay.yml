@@ -27,4 +27,8 @@ jobs:
           lake exe cache get
           printf 'import Mathlib\nexample (n : Nat) : n = n := rfl\n' > MathlibSmoke.lean
           lake env lean MathlibSmoke.lean
-          LEAN_PATH=".:${LEAN_PATH:-}" lake env lean RankExact.lean
+          mkdir -p .lake/build/lib/lean
+          export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
+          for module in Comparisons Decision AdaptiveRank RankMatrices ColumnRank RankElimination Batch RankUpper Flatten RankCountArithmetic FiniteGeometry SpanEnumeration MatrixEnumeration AffineFiber TreeDivisibility RankExact; do
+            lake env lean -o ".lake/build/lib/lean/${module}.olean" "${module}.lean"
+          done
