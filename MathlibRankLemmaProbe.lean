@@ -4,7 +4,6 @@ import MathlibMatrixBridge
 /-! Discovery of mathlib's rank interface and scalar compatibility.
 This file makes no assertion that Lean.Grind.Field is Mathlib.Field. -/
 #check Matrix.rank
-#check LinearMap.finrank_range
 #check Matrix.mulVec
 #check Lean.Grind.Field
 #check Field
