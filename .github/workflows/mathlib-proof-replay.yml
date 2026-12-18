@@ -1,0 +1,30 @@
+name: Mathlib and original proof replay
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mathlib-proof-replay.yml'
+      - 'lakefile.toml'
+      - '*.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib and replay original rank proof
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          printf 'import Mathlib\nexample (n : Nat) : n = n := rfl\n' > MathlibSmoke.lean
+          lake env lean MathlibSmoke.lean
+          lake env lean RankExact.lean
