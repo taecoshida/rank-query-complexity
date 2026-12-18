@@ -42,3 +42,8 @@ jobs:
         with:
           name: rank-axiom-audit
           path: rank-axioms.log
+      - name: Check matrix conversion lemmas
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
+          lake env lean MathlibMatrixBridge.lean
