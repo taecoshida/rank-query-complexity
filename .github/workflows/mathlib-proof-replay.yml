@@ -32,3 +32,13 @@ jobs:
           for module in Comparisons Decision AdaptiveRank RankMatrices ColumnRank RankElimination Batch RankUpper Flatten RankCountArithmetic FiniteGeometry SpanEnumeration MatrixEnumeration AffineFiber TreeDivisibility RankExact; do
             lake env lean -o ".lake/build/lib/lean/${module}.olean" "${module}.lean"
           done
+      - name: Record axioms of the principal rank theorem
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
+          printf 'import RankExact\n#print axioms MDTP.Adaptive.adaptive_exact\n' > RankAxiomAudit.lean
+          lake env lean RankAxiomAudit.lean | tee rank-axioms.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rank-axiom-audit
+          path: rank-axioms.log
