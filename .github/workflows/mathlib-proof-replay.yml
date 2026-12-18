@@ -27,4 +27,4 @@ jobs:
           lake exe cache get
           printf 'import Mathlib\nexample (n : Nat) : n = n := rfl\n' > MathlibSmoke.lean
           lake env lean MathlibSmoke.lean
-          lake env lean RankExact.lean
+          LEAN_PATH=".:${LEAN_PATH:-}" lake env lean RankExact.lean
