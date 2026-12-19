@@ -47,3 +47,9 @@ jobs:
           set -euo pipefail
           export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
           lake env lean MathlibMatrixBridge.lean
+      - name: Check rank lemma probe and factorization conversion
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
+          lake env lean -o .lake/build/lib/lean/MathlibMatrixBridge.olean MathlibMatrixBridge.lean
+          lake env lean MathlibRankLemmaProbe.lean | tee rank-lemma-probe.log
