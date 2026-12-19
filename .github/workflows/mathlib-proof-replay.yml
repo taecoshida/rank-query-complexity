@@ -53,3 +53,9 @@ jobs:
           export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
           lake env lean -o .lake/build/lib/lean/MathlibMatrixBridge.olean MathlibMatrixBridge.lean
           lake env lean MathlibRankLemmaProbe.lean | tee rank-lemma-probe.log
+      - name: Check rank-zero theorem in Mathlib Matrix notation
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
+          lake env lean -o .lake/build/lib/lean/MathlibMatrixBridge.olean MathlibMatrixBridge.lean
+          lake env lean MathlibRankZeroBridge.lean
