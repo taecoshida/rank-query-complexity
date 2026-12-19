@@ -18,6 +18,7 @@ theorem custom_rank_outer_le_one (u : Fin m → K) (v : Fin n → K) :
           (fun (_ : Fin m) (_ : Fin n) => (0 : K)))) using 1
     funext i j
     simp [outerMatrix, fromMatrix]
+    grind
   exact (MDTP.Comparisons.spec _).2 1 h
 
 end MDTP.MathlibBridge
