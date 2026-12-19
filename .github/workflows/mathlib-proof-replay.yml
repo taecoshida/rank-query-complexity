@@ -66,3 +66,11 @@ jobs:
           lake env lean -o .lake/build/lib/lean/MathlibMatrixBridge.olean MathlibMatrixBridge.lean
           lake env lean -o .lake/build/lib/lean/MathlibRankZeroBridge.olean MathlibRankZeroBridge.lean
           lake env lean MathlibCustomRankBounds.lean
+      - name: Check outer-product custom rank bound
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=".lake/build/lib/lean:${LEAN_PATH:-}"
+          lake env lean -o .lake/build/lib/lean/MathlibMatrixBridge.olean MathlibMatrixBridge.lean
+          lake env lean -o .lake/build/lib/lean/MathlibRankZeroBridge.olean MathlibRankZeroBridge.lean
+          lake env lean -o .lake/build/lib/lean/MathlibCustomRankBounds.olean MathlibCustomRankBounds.lean
+          lake env lean MathlibOuterProductBound.lean
