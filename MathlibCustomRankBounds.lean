@@ -17,6 +17,10 @@ theorem custom_rank_subadditive
       MDTP.Comparisons.rank (fromMatrix A) +
       MDTP.Comparisons.rank (fromMatrix B) := by
   have h := MDTP.Comparisons.rank_plus (fromMatrix A) (fromMatrix B)
-  convert h using 1
+  have he : fromMatrix (A + B) = MDTP.Comparisons.plus (fromMatrix A) (fromMatrix B) := by
+    funext i j
+    rfl
+  rw [he]
+  exact h
 
 end MDTP.MathlibBridge
